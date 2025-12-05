@@ -1413,8 +1413,9 @@ async function main() {
       console.log("Successfully authenticated with Twitter API keys");
     }
   } catch (error) {
-    console.error("Failed to authenticate with Twitter:", error);
-    process.exit(1);
+    console.warn("Failed to authenticate with Twitter:", error);
+    console.log("Server will start without authentication - Twitter features will be limited");
+    authenticatedScraper = null;
   }
 
   const transport = new StdioServerTransport();
